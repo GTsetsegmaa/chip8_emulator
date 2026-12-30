@@ -121,5 +121,47 @@ int cycle(Chip8 *c) {
     c->stack_pointer++;
     c->program_counter = nnn;
     break;
+  
+  case (0x3):
+    if (c->V[x] == nn) {
+        c->program_counter += 2;
+      }
+    break;
+
+  case (0x4):
+    if (c->V[x] != nn) {
+        c->program_counter += 2;
+      }
+    break;
+
+  case (0x5):
+    if (c->V[x] == c->V[y]) {
+        c->program_counter += 2;
+      }
+    break;
+
+  case (0x9):
+    if (c->V[x] != c->V[y]) {
+        c->program_counter += 2;
+      }
+    break;
+  
+  case (0x6):
+    c->V[x] = nn;
+    break;
+
+  case (0x7):
+    c->V[x] += nn;
+    break;
+
+  case (0x8):
+    switch (n) {
+    case 0x0:
+        c->V[x] = c->V[y];
+        break;
+
+    case 0x1:
+
+    }
   }
 }
